@@ -73,7 +73,10 @@ class Band:
         if type(inputWord) is list[list[str]] and len(inputWord) > count:
             raise AttributeError("more input words than bands were provided")
         if isinstance(inputWord, str):
-            self._bands = [list(inputWord)]
+            if count == 1:
+                self._bands = [list(inputWord)]
+            else:
+                self._bands = [list(inputWord), []*(count-1)]
         else:
             self._bands = inputWord
         if prepareBand:

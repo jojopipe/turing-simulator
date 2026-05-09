@@ -53,7 +53,8 @@ def main():
     myTransitions = [t00,t01,t10,t11,t20,t3,t21,t3,t22,t3,t41,t51,t42,t52,t43,t53,t44,t54,t45,t55,t46,t56,t60,t7,t61,t7,t62,t7,t80,t90,t81,t91,ta,tb]
 
     myTM = TM("M", myStates, ['0', '1'], ['0', '1', '_'], q0, [qF], myTransitions)
-    inputWord = [['0', '1', '0', '1'], []]
+    inputWord = "0101"
+    # {w.w | w € {0,1}*}
     myBand = Band(2, inputWord, True)
     mySim = Simulation(myTM, myBand)
     mySim.start()
